@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>❤️ Love ❤️</title>
+
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+}
+
+#start {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: white;
+}
+
+h1 {
+    font-size: 28px;
+}
+
+button {
+    padding: 12px 30px;
+    font-size: 18px;
+    margin: 10px;
+    border: none;
+    border-radius: 25px;
+}
+
+#yes { background: #ff4d6d; color: white; }
+#no  { background: #ccc; }
+
+.heart {
+    position: absolute;
+    bottom: -30px;
+    animation: rise 6s linear;
+}
+
+@keyframes rise {
+    0%   { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-120vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="start">
+    <h1>Do you love me? ❤️</h1>
+    <button id="yes">Yes 💕</button>
+    <button id="no">No 😜</button>
+</div>
+
+<!-- LOCAL SONG ONLY -->
+<audio id="music">
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const yes = document.getElementById("yes");
+const no = document.getElementById("no");
+const music = document.getElementById("music");
+
+yes.addEventListener("click", () => {
+
+    // FULL SCREEN PINK
+    document.body.style.background = "#ffb6c1";
+    document.body.innerHTML = "<h1 style='text-align:center;margin-top:40vh;'>I Love You 💖</h1>";
+
+    // PLAY MUSIC (browser-safe)
+    music.play().catch(()=>{});
+
+    // HEART BUBBLES
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (20 + Math.random()*30) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 6000);
+    }, 300);
+});
+
+no.addEventListener("click", () => {
+    no.style.position = "absolute";
+    no.style.left = Math.random()*80 + "vw";
+    no.style.top  = Math.random()*80 + "vh";
+});
+</script>
+
+</body>
+</html>

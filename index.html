@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+[10:44 pm, 8/2/2026] 👸: <!DOCTYPE html>
 <html>
 <head>
 <meta charset="UTF-8">
@@ -46,56 +46,139 @@ button {
 }
 
 @keyframes rise {
-    0%   { transform: translateY(0); opacity: 1; }
-    100% { transform: translateY(-120vh); opacity: 0; }
+    0%   { transform: translateY(0); opacity: …
+[10:46 pm, 8/2/2026] 👸: <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  font-family: Arial, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.box {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  width: 90%;
+  max-width: 360px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+h1 {
+  color: #ff4d6d;
+}
+
+.buttons {
+  position: relative;
+  height: 120px;
+  margin-top: 25px;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+}
+
+#yes {
+  background: #ff4d6d;
+  color: white;
+}
+
+#no {
+  background: #ddd;
+  position: absolute;
+  left: 120px;
+  top: 60px;
+  transition: transform 0.25s ease;
+}
+
+.hug {
+  font-size: 70px;
+  animation: hug 1s infinite alternate;
+}
+
+@keyframes hug {
+  from { transform: scale(1); }
+  to { transform: scale(1.2); }
+}
+
+.heart {
+  position: fixed;
+  font-size: 22px;
+  animation: floatUp 3s linear forwards;
+}
+
+@keyframes floatUp {
+  from { bottom: 0; opacity: 1; }
+  to { bottom: 120px; opacity: 0; }
 }
 </style>
 </head>
 
 <body>
 
-<div id="start">
-    <h1>Do you love me? ❤️</h1>
+<div class="box" id="box">
+  <h1>Will you be mine? ❤️</h1>
+
+  <div class="buttons">
     <button id="yes">Yes 💕</button>
-    <button id="no">No 😜</button>
+    <button id="no">No 💔</button>
+  </div>
 </div>
 
-<!-- LOCAL SONG ONLY -->
-<audio id="music">
-    <source src="song.mp3" type="audio/mpeg">
+<!-- Music -->
+<audio id="music" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
 </audio>
 
 <script>
-const yes = document.getElementById("yes");
-const no = document.getElementById("no");
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const box = document.getElementById("box");
 const music = document.getElementById("music");
 
-yes.addEventListener("click", () => {
+function moveNo() {
+  const x = Math.random() * 220 - 110;
+  const y = Math.random() * 100 - 50;
+  noBtn.style.transform = translate(${x}px, ${y}px);
+}
 
-    // FULL SCREEN PINK
-    document.body.style.background = "#ffb6c1";
-    document.body.innerHTML = "<h1 style='text-align:center;margin-top:40vh;'>I Love You 💖</h1>";
+/* Works on mobile + laptop */
+noBtn.addEventListener("mouseenter", moveNo);
+noBtn.addEventListener("click", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
 
-    // PLAY MUSIC (browser-safe)
-    music.play().catch(()=>{});
+yesBtn.addEventListener("click", () => {
+  music.play(); // music starts ONLY after click
 
-    // HEART BUBBLES
-    setInterval(() => {
-        const heart = document.createElement("div");
-        heart.className = "heart";
-        heart.innerText = "💖";
-        heart.style.left = Math.random() * 100 + "vw";
-        heart.style.fontSize = (20 + Math.random()*30) + "px";
-        document.body.appendChild(heart);
+  box.innerHTML = `
+    <h1>I knew it 😍</h1>
+    <div class="hug">🤗🤗</div>
+    <p>You made my day ❤️</p>
+  `;
 
-        setTimeout(() => heart.remove(), 6000);
-    }, 300);
-});
-
-no.addEventListener("click", () => {
-    no.style.position = "absolute";
-    no.style.left = Math.random()*80 + "vw";
-    no.style.top  = Math.random()*80 + "vh";
+  for (let i = 0; i < 20; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(heart);
+  }
 });
 </script>
 
